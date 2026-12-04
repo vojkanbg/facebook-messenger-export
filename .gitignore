@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+/Messenger Export Windows/runtime/
+/Messenger Export Windows/Messenger Export.exe
+/Messenger Export.exe
+/Messenger.cs
