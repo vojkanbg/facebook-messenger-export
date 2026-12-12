@@ -18,7 +18,7 @@ def export_button(parent, command):
                      activeforeground='white',padx=8,pady=4,relief='flat')
 
 
-def options(parent):
+def options(parent, counts=None):
     dialog = Toplevel(parent)
     dialog.title(tr('HTML izvoz','HTML export'))
     dialog.transient(parent)
@@ -27,11 +27,27 @@ def options(parent):
     ttk.Label(frame,text=tr('Izvoz sadrži tekst poruka. Slike i fajlovi nisu uključeni.','Exports contain message text only. Images and files are not included.')).pack(anchor="w",pady=4)
     photo = BooleanVar(dialog, value=True)
     empty = BooleanVar(dialog, value=False)
-    ttk.Checkbutton(frame, text=tr('Uključi oznake Photo message','Include Photo message placeholders'), variable=photo).pack(anchor="w")
-    ttk.Checkbutton(frame, text=tr('Uključi prazne poruke','Include empty messages'), variable=empty).pack(anchor="w")
+    photo_box = ttk.Checkbutton(frame, text=tr('Uključi oznake Photo message','Include Photo message placeholders'), variable=photo)
+    empty_box = ttk.Checkbutton(frame, text=tr('Uključi prazne poruke','Include empty messages'), variable=empty)
+    shown = BooleanVar(dialog, value=counts is not None)
+    def update_scope():
+        for box in (photo_box, empty_box):
+            box.state(['disabled' if shown.get() else '!disabled'])
+    if counts is not None:
+        for label, size, value in ((tr('Trenutno prikazane poruke','Currently shown messages','Ορατά μηνύματα'),counts[0],True),
+                                   (tr('Ceo razgovor','Entire conversation','Ολόκληρη συνομιλία'),counts[1],False)):
+            ttk.Radiobutton(frame,text=f'{label} ({size})',variable=shown,value=value,command=update_scope).pack(anchor='w')
+    photo_box.pack(anchor='w')
+    empty_box.pack(anchor='w')
+    update_scope()
     result = []
     def accept():
-        result.append((photo.get(), empty.get()))
+        if counts is None:
+            result.append((photo.get(), empty.get()))
+        elif shown.get():
+            result.append((True, True, True))
+        else:
+            result.append((False, photo.get(), empty.get()))
         dialog.destroy()
     buttons = ttk.Frame(frame)
     buttons.pack(anchor="e")

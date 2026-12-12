@@ -1,0 +1,54 @@
+<!doctype html><html lang="sr-Latn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Izlet na Frušku goru</title><style>
+body{margin:12px;color:#202732;font:13px/1.35 "Segoe UI",sans-serif}
+h1{margin:0 0 8px;font-size:18px}
+table{width:100%;border-spacing:0}
+th,td{padding:3px 7px;text-align:left;vertical-align:top;border-bottom:1px solid #dde2e8}
+th{position:sticky;top:0;background:#edf1f5;color:#293545}
+td:nth-child(1),td:nth-child(2),td:nth-child(4){white-space:nowrap;font-variant-numeric:tabular-nums}
+#messages td:last-child{width:65%;min-width:15em}
+tr:nth-child(even){background:#f8fafb}
+p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.year-scroll{overflow-x:auto}.annual{width:auto}.annual td,.annual th{white-space:nowrap}.annual tbody tr:last-child{font-weight:bold}.annual tbody th{position:static;background:inherit}
+section{margin:10px 0;max-width:1050px}h2{font-size:15px;margin:10px 0 4px}ul{padding-left:20px;margin:4px 0}label{margin-right:12px}svg text{font:12px system-ui;fill:#455568}
+.donate{float:right;text-decoration:none;font-size:12px;border:1px solid #c9cdd2;color:#455568;padding:3px 9px;border-radius:4px}
+</style><body><a class="donate" href="https://www.paypal.com/paypalme/VojkanCvijanovic" target="_blank" rel="noopener noreferrer">Doniraj</a><h1>Izlet na Frušku goru</h1><section><h2>Poruke po pošiljaocu</h2><div class="year-scroll"><table class="annual"><thead><tr><th scope="col">Pošiljalac</th><th scope="col">Ukupno</th><th scope="col">2026</th></tr></thead><tbody><tr><th scope="row">Mila</th><td>2</td><td>2</td></tr><tr><th scope="row">Luka</th><td>2</td><td>2</td></tr><tr><th scope="row">Ukupno</th><td>4</td><td>4</td></tr></tbody></table></div></section><section><h2>Razmenjene poruke kroz vreme</h2>
+<label>Prikaz <select id="period"><option value="7">Nedeljno</option><option value="1">Dnevno</option><option value="0">Mesečno</option></select></label>
+<label>Period <select id="year"><option value="">Cela istorija</option><option>2026</option></select></label>
+<svg id="chart" viewBox="0 0 960 170" role="img" aria-label="Broj poruka kroz vreme" style="width:100%;display:block"></svg>
+<output id="detail"></output></section><script>const first="2026-04-12",last="2026-04-12",counts={"2026-04-12": 4};
+const chart=document.querySelector('#chart'),period=document.querySelector('#period'),year=document.querySelector('#year'),detail=document.querySelector('#detail');
+const day=86400000, date=t=>new Date(t).toISOString().slice(0,10);
+const label=t=>date(t).split('-').reverse().join('.');
+function draw(){
+ const y=year.value,step=Number(period.value);
+ const begin=Date.parse(y && y+'-01-01'>first ? y+'-01-01':first);
+ const end=Date.parse(y && y+'-12-31'<last ? y+'-12-31':last);
+ const base=step===7 ? begin-((new Date(begin).getUTCDay()+6)%7)*day:begin;
+ const month=t=>new Date(t).getUTCFullYear()*12+new Date(t).getUTCMonth();
+ const index=t=>step===0?month(t)-month(begin):Math.floor((t-base)/(day*step));
+ const bins=Array(index(end)+1).fill(0);
+ for(let t=begin;t<=end;t+=day)bins[index(t)]+=counts[date(t)]||0;
+ const peak=bins.reduce((a,b)=>Math.max(a,b),1),w=890/bins.length;
+ const lines=bins.map((n,i)=>n?'M'+(50+(i+.5)*w)+' 140v-'+(115*n/peak):'').join('');
+ chart.innerHTML='<text x="4" y="30">'+peak+'</text><text x="20" y="140">0</text><path d="M50 140H940" stroke="#8795a3"/><path d="'+lines+'" stroke="#205e83" stroke-width="'+Math.max(.5,w*.85)+'"/><text x="50" y="164">'+label(begin)+'</text><text x="940" y="164" text-anchor="end">'+label(end)+'</text>';
+ detail.textContent='Ukupno u periodu: '+bins.reduce((a,b)=>a+b,0);
+ chart.onpointermove=e=>{
+  const box=chart.getBoundingClientRect(),x=(e.clientX-box.left)*960/box.width;
+  const i=Math.max(0,Math.min(bins.length-1,Math.floor((x-50)/w)));
+  const t=base+i*step*day;
+  if(step===0){const m=month(begin)+i;detail.textContent=(m%12+1)+'/'+Math.floor(m/12)+' · Poruke: '+bins[i];return;}
+  detail.textContent=label(Math.max(begin,t))+(step===7?' – '+label(Math.min(end,t+6*day)):'')+' · Poruke: '+bins[i];
+ };
+}
+period.onchange=year.onchange=draw;draw();
+</script><h2>Poruke</h2><p>Izvoz sadrži tekst poruka. Slike i fajlovi nisu uključeni.</p><label>Redosled <select id="order"><option>Najstarije prvo</option><option>Najnovije prvo</option></select></label><table id="messages"><thead><tr><th scope="col">Datum</th><th scope="col">Vreme</th><th scope="col">Pošiljalac</th><th scope="col">Telefon</th><th scope="col">Poruka</th></tr></thead><tbody><tr data-time="2026-04-12T18:05:00.000000"><td>2026-04-12</td><td>18:05:00</td><td>Mila</td><td></td><td><p>Da li u subotu idemo na Frušku goru?</p></td></tr><tr data-time="2026-04-12T18:08:00.000000"><td>2026-04-12</td><td>18:08:00</td><td>Luka</td><td></td><td><p>Idemo! Nađemo se kod stanice u 8:30.</p></td></tr><tr data-time="2026-04-12T18:12:00.000000"><td>2026-04-12</td><td>18:12:00</td><td>Mila</td><td></td><td><p>Dogovoreno, vidimo se kod stanice u 8:30.</p></td></tr><tr data-time="2026-04-12T18:14:00.000000"><td>2026-04-12</td><td>18:14:00</td><td>Luka</td><td></td><td><p>Nosim termos i mapu staze.</p></td></tr></tbody></table><script>
+const order=document.querySelector('#order'), body=document.querySelector('#messages tbody');
+const original=Array.from(body.rows);
+order.onchange=()=>{
+ const rows=original.slice();
+ if(order.selectedIndex===1)rows.sort((a,b)=>b.dataset.time.localeCompare(a.dataset.time));
+ const fragment=document.createDocumentFragment();
+ for(const row of rows)fragment.appendChild(row);
+ body.appendChild(fragment);
+};
+</script></body></html>

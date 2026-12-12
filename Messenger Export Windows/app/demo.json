@@ -1,0 +1,25 @@
+{
+  "title": "Izlet na Frušku goru",
+  "messages": [
+    {
+      "senderName": "Mila",
+      "timestamp": "2026-04-12T18:05:00+02:00",
+      "text": "Da li u subotu idemo na Frušku goru?"
+    },
+    {
+      "senderName": "Luka",
+      "timestamp": "2026-04-12T18:08:00+02:00",
+      "text": "Idemo! Nađemo se kod stanice u 8:30."
+    },
+    {
+      "senderName": "Mila",
+      "timestamp": "2026-04-12T18:12:00+02:00",
+      "text": "Dogovoreno, vidimo se kod stanice u 8:30."
+    },
+    {
+      "senderName": "Luka",
+      "timestamp": "2026-04-12T18:14:00+02:00",
+      "text": "Nosim termos i mapu staze."
+    }
+  ]
+}
